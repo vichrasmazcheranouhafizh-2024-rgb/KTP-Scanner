@@ -1,0 +1,45 @@
+{
+    "manifest_version": 3,
+    "name": "KTP Scanner & Klinik Autofill",
+    "version": "5.1",
+    "description": "Scan KTP lokal menggunakan Tesseract.js dengan multi-rotation merge, threshold adaptif, pass khusus angka, dan parser anti-campur untuk autofill ke form SIMPUS/Klinik.",
+    "permissions": [
+        "activeTab",
+        "offscreen",
+        "scripting",
+        "storage",
+        "clipboardRead"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "lib/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}
